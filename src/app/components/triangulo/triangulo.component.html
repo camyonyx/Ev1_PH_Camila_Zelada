@@ -1,0 +1,56 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>📐 Triángulo</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    
+    <!-- Imagen -->
+    <div style="text-align: center;">
+      <ion-img 
+        src="assets/triangulo.png" 
+        alt="Triángulo"
+        style="width: 140px; margin: 0 auto;">
+      </ion-img>
+    </div>
+    
+    <!-- Fórmula -->
+    <p style="text-align: center;"><strong>Fórmula:</strong> Perímetro = Lado A + Lado B + Lado C</p>
+    
+    <!-- Campos de entrada -->
+    <ion-item>
+      <ion-label position="floating">📏 Lado A (cm)</ion-label>
+      <ion-input type="number" [(ngModel)]="ladoA" placeholder="Ej: 3"></ion-input>
+    </ion-item>
+    
+    <ion-item>
+      <ion-label position="floating">📏 Lado B (cm)</ion-label>
+      <ion-input type="number" [(ngModel)]="ladoB" placeholder="Ej: 4"></ion-input>
+    </ion-item>
+    
+    <ion-item>
+      <ion-label position="floating">📏 Lado C (cm)</ion-label>
+      <ion-input type="number" [(ngModel)]="ladoC" placeholder="Ej: 5"></ion-input>
+    </ion-item>
+
+    <!-- Botón calcular -->
+    <ion-button expand="block" color="secondary" (click)="calcular()" style="margin-top: 20px;">
+      Calcular Perímetro
+    </ion-button>
+
+    <!-- Resultado (versión limpia) -->
+    <div *ngIf="resultado !== null" style="margin-top: 20px; padding: 12px; background-color: #e8f5e9; border-radius: 8px; border-left: 4px solid #4caf50;">
+      <h3 style="margin: 0; color: #2e7d32; text-align: center;">
+        ✅ Perímetro: {{ resultado | number:'1.2-2' }} cm
+      </h3>
+    </div>
+    
+    <!-- Mensaje de error -->
+    <div *ngIf="(ladoA <= 0 || ladoB <= 0 || ladoC <= 0) && resultado === null" style="margin-top: 15px; padding: 10px; background-color: #ffebee; border-radius: 8px; border-left: 4px solid #f44336;">
+      <p style="margin: 0; color: #c62828; text-align: center;">
+        ⚠️ Ingresa todos los lados mayores a 0
+      </p>
+    </div>
+    
+  </ion-card-content>
+</ion-card>

@@ -1,0 +1,41 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title style="text-align: center; font-size: 1.3rem;">📐 Calculadora de Perímetros</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  
+  <ion-card>
+    <ion-card-header style="text-align: center;">
+      <ion-card-title style="font-size: 1.5rem; font-weight: bold;">
+        🎯 Selecciona una figura geométrica
+      </ion-card-title>
+    </ion-card-header>
+    
+    <ion-card-content>
+      <ion-item>
+        <ion-label>Figura:</ion-label>
+        <ion-select [(ngModel)]="figuraSeleccionada" placeholder="Elige una opción" interface="popover">
+          <ion-select-option value="circulo">🔵 Círculo</ion-select-option>
+          <ion-select-option value="triangulo">📐 Triángulo</ion-select-option>
+        </ion-select>
+      </ion-item>
+      
+      <ion-text *ngIf="!figuraSeleccionada" color="medium">
+        <p style="text-align: center; margin-top: 20px;">
+          👈 Por favor, selecciona una figura del menú
+        </p>
+      </ion-text>
+    </ion-card-content>
+  </ion-card>
+
+  <div *ngIf="figuraSeleccionada === 'circulo'">
+    <app-circulo></app-circulo>
+  </div>
+  
+  <div *ngIf="figuraSeleccionada === 'triangulo'">
+    <app-triangulo></app-triangulo>
+  </div>
+
+</ion-content>

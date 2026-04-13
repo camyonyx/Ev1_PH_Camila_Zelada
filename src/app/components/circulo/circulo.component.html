@@ -1,0 +1,46 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>🔵 Círculo</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    
+    <!-- Imagen -->
+    <div style="text-align: center;">
+      <ion-img 
+        src="assets/circulo.png" 
+        alt="Círculo"
+        style="width: 200px; margin: 0 auto;">
+      </ion-img>
+    </div>
+    
+    <!-- Fórmula -->
+    <p style="text-align: center;"><strong>Fórmula:</strong> Perímetro = 2 × π × radio</p>
+    
+    <!-- Campo de entrada -->
+    <ion-item>
+      <ion-label position="floating">📏 Radio (cm)</ion-label>
+      <ion-input type="number" [(ngModel)]="radio" placeholder="Ej: 5"></ion-input>
+    </ion-item>
+
+    <!-- Botón calcular -->
+    <ion-button expand="block" color="primary" (click)="calcular()" style="margin-top: 20px;">
+      Calcular Perímetro
+    </ion-button>
+
+    <!-- Resultado (versión limpia) -->
+    <div *ngIf="resultado !== null" style="margin-top: 20px; padding: 12px; background-color: #e3f2fd; border-radius: 8px; border-left: 4px solid #2196f3;">
+      <h3 style="margin: 0; color: #1565c0; text-align: center;">
+        ✅ Perímetro: {{ resultado | number:'1.2-2' }} cm
+      </h3>
+    </div>
+    
+    <!-- Mensaje de error -->
+    <div *ngIf="radio <= 0 && resultado === null" style="margin-top: 15px; padding: 10px; background-color: #ffebee; border-radius: 8px; border-left: 4px solid #f44336;">
+      <p style="margin: 0; color: #c62828; text-align: center;">
+        ⚠️ Ingresa un radio mayor a 0
+      </p>
+    </div>
+    
+  </ion-card-content>
+</ion-card>
